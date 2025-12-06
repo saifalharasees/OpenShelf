@@ -1,0 +1,70 @@
+﻿@model OpenShelf.Models.Book
+
+@{
+    ViewData["Title"] = "Reserve Book";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+
+    <!-- ============================= -->
+    <!--        PAGE TITLE HEADER       -->
+    <!-- ============================= -->
+    <h2 class="mb-4 text-center">
+        <i class="fa-solid fa-hourglass-half"></i> Reserve Book
+    </h2>
+
+    <!-- ============================= -->
+    <!--       RESERVATION CARD        -->
+    <!-- ============================= -->
+    <div class="card shadow-lg">
+
+        <!-- Card Header: Book Title -->
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">
+                <i class="fa-solid fa-book"></i>
+                @Model.Title
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Reservation Info Message -->
+            <p class="lead">
+                This book is currently <strong>unavailable</strong>.
+                You can reserve it and you will receive priority based on your queue position.
+            </p>
+
+            <hr />
+
+            <!-- Book Details -->
+            <p><strong>Author:</strong> @Model.Author</p>
+            <p><strong>Category:</strong> @Model.Category?.Name</p>
+
+            <!-- ============================= -->
+            <!--     RESERVATION CONFIRM FORM   -->
+            <!-- ============================= -->
+            <form asp-controller="Home" asp-action="ConfirmReserve" method="post">
+
+                <!-- Book ID -->
+                <input type="hidden" name="id" value="@Model.BookId" />
+
+                <!-- Confirm Button -->
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-check"></i> Confirm Reservation
+                </button>
+
+                <!-- Cancel Button -->
+                <a asp-controller="Home"
+                   asp-action="BookDetails"
+                   asp-route-id="@Model.BookId"
+                   class="btn btn-secondary ms-2">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

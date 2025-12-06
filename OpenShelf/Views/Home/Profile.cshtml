@@ -1,0 +1,111 @@
+﻿@model OpenShelf.ViewModels.User.UserProfileVM
+
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        <i class="fa-solid fa-user-circle"></i> My Profile
+    </h2>
+
+    <!-- ============================= -->
+    <!--      USER INFORMATION CARD    -->
+    <!-- ============================= -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="fa-solid fa-id-card"></i> User Information
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Username -->
+            <div class="row mb-3">
+                <div class="col-md-4"><strong>Username:</strong></div>
+                <div class="col-md-8">@Model.UserName</div>
+            </div>
+
+            <!-- Email -->
+            <div class="row mb-3">
+                <div class="col-md-4"><strong>Email:</strong></div>
+                <div class="col-md-8">@Model.Email</div>
+            </div>
+
+            <!-- Registration Date -->
+            <div class="row mb-3">
+                <div class="col-md-4"><strong>Registered Since:</strong></div>
+                <div class="col-md-8">@Model.CreatedAt.ToString("dd/MM/yyyy")</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================= -->
+    <!--        USER STATISTICS        -->
+    <!-- ============================= -->
+    <div class="row">
+
+        <!-- Total Borrowings -->
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-uppercase fw-bold">Borrowed Books</h6>
+                    <h3>@Model.TotalBorrowings</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Returns -->
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-uppercase fw-bold">Pending Returns</h6>
+                    <h3>@Model.PendingReturns</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Penalties -->
+        <div class="col-md-4">
+            <div class="card text-white bg-danger mb-3 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-uppercase fw-bold">Penalties</h6>
+                    <h3>@Model.TotalPenalties JD</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================= -->
+    <!--            ACTIONS            -->
+    <!-- ============================= -->
+    <div class="mt-4">
+
+        <!-- Edit Profile -->
+        <a asp-controller="Home"
+           asp-action="EditProfile"
+           class="btn btn-primary">
+            <i class="fa-solid fa-user-pen"></i> Edit Profile
+        </a>
+
+        <!-- My Borrowings -->
+        <a asp-controller="Home"
+           asp-action="MyBorrowings"
+           class="btn btn-secondary ms-2">
+            <i class="fa-solid fa-book-reader"></i> My Borrowings
+        </a>
+
+        <!-- My Penalties -->
+        <a asp-controller="Home"
+           asp-action="MyPenalties"
+           class="btn btn-danger ms-2">
+            <i class="fa-solid fa-money-bill-wave"></i> My Penalties
+        </a>
+    </div>
+
+</div>

@@ -1,0 +1,55 @@
+﻿@model OpenShelf.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="text-danger mb-4">Delete Category</h2>
+
+<!-- Warning Message -->
+<div class="alert alert-danger">
+    <strong>Warning!</strong> You are about to permanently delete this category.
+    <br />
+    If there are books linked to this category, deletion will fail.
+</div>
+
+<!-- Category Information -->
+<div class="card shadow-sm p-4 bg-white mb-4">
+    <h5 class="fw-bold">Category Name:</h5>
+    <p>@Model.Name</p>
+</div>
+
+<!-- Delete Confirmation Form -->
+<form asp-area="Admin"
+      asp-controller="Category"
+      asp-action="DeleteConfirmed"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <!-- Hidden ID -->
+    <input type="hidden" asp-for="CategoryId" />
+
+    <!-- Delete Button -->
+    <button type="submit" class="btn btn-danger px-4">Delete</button>
+
+    <!-- Back Button -->
+    <a asp-area="Admin"
+       asp-controller="Category"
+       asp-action="Index"
+       class="btn btn-secondary px-4">
+        Back
+    </a>
+</form>
+
+<!-- Display ModelState Errors (e.g., category has books) -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-warning mt-3">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p class="mb-0">@error.ErrorMessage</p>
+        }
+    </div>
+}

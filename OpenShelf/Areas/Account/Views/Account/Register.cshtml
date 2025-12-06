@@ -1,0 +1,67 @@
+﻿@model OpenShelf.ViewModels.Account.RegisterVM
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container d-flex justify-content-center mt-5">
+    <div class="card shadow p-4" style="width: 400px;">
+
+        <h3 class="text-center mb-4">Create Account</h3>
+
+        <!-- Display summary of validation errors -->
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <!-- Registration Form -->
+        <form asp-area="Account" asp-controller="Account" asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" placeholder="Full Name" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm Password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100">
+                Sign Up
+            </button>
+
+            <!-- Login Redirect -->
+            <div class="text-center mt-3">
+                Already have an account?
+                <a asp-area="Account" asp-controller="Account" asp-action="Login" class="text-primary">
+                    Login
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+}

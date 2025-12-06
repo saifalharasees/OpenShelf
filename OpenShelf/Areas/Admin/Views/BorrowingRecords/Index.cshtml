@@ -1,0 +1,118 @@
+﻿@model IEnumerable<OpenShelf.Models.BorrowingRecord>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Borrowing Records</h2>
+
+<!-- New Borrowing Button -->
+<a asp-area="Admin"
+   asp-controller="BorrowingRecords"
+   asp-action="Borrow"
+   class="btn btn-success mb-3">
+    + New Borrow
+</a>
+
+<!-- Empty State -->
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        No borrowing records available.
+    </div>
+}
+else
+{
+    <!-- Borrowing Records Table -->
+    <table class="table table-striped table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Book</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th style="width: 120px;">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var record in Model)
+            {
+                var isOverdue = !record.IsReturned && DateTime.Now > record.DueDate;
+
+                <tr>
+                    <!-- User -->
+                    <td>@(record.User?.UserName ?? "Unknown User")</td>
+
+                    <!-- Book -->
+                    <td>
+                        @if (record.Book != null)
+                        {
+                            <span class="fw-bold">@record.Book.Title</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Unknown Book</span>
+                        }
+                    </td>
+
+                    <!-- Borrow Date -->
+                    <td>@record.BorrowDate.ToString("dd/MM/yyyy")</td>
+
+                    <!-- Due Date -->
+                    <td>
+                        @record.DueDate.ToString("dd/MM/yyyy")
+
+                        @if (isOverdue)
+                        {
+                            <span class="badge bg-danger ms-2">Overdue</span>
+                        }
+                </td>
+
+                <!-- Return Date -->
+                <td>
+                    @(record.ReturnDate.HasValue
+                                    ? record.ReturnDate.Value.ToString("dd/MM/yyyy")
+                                    : "—")
+            </td>
+
+                    <!-- Status -->
+                    <td>
+                @if (record.IsReturned)
+                        {
+                            <span class="badge bg-success">Returned</span>
+                        }
+                        else if (isOverdue)
+                        {
+                            <span class="badge bg-danger">Late</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Borrowed</span>
+                        }
+                    </td>
+
+                    <!-- Actions -->
+                    <td>
+                        @if (!record.IsReturned)
+                        {
+                            <a asp-area="Admin"
+                               asp-controller="BorrowingRecords"
+                               asp-action="Return"
+                               asp-route-id="@record.BorrowingRecordId"
+                               class="btn btn-primary btn-sm">
+                                Return
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,36 @@
+﻿@model List<OpenShelf.ViewModels.User.MyPenaltiesVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">
+    <i class="fa-solid fa-money-bill"></i> My Penalties
+</h2>
+
+<!-- Penalties Table -->
+<table class="table table-striped table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Book</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <!-- Book Title -->
+                <td>@p.BookTitle</td>
+
+                <!-- Penalty Amount -->
+                <td>@p.Amount JD</td>
+
+                <!-- Penalty Date -->
+                <td>@p.CreatedAt.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

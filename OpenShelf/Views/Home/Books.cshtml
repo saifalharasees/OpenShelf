@@ -1,0 +1,152 @@
+﻿@model OpenShelf.ViewModels.BooksListVM
+
+@{
+    ViewData["Title"] = "Books";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<div class="container mt-4">
+
+    <!-- Page Title -->
+    <h2 class="mb-4 text-center">
+        <i class="fa-solid fa-book-open"></i> Explore Books
+    </h2>
+
+    <!-- TempData Messages -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <!-- Filter Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form method="get" asp-controller="Home" asp-action="Books">
+                <div class="row gy-3">
+
+                    <!-- Search Input -->
+                    <div class="col-md-4">
+                        <input type="text"
+                               name="search"
+                               value="@Model.Search"
+                               class="form-control"
+                               placeholder="🔍 Search book title..." />
+                    </div>
+
+                    <!-- Category Drop-down -->
+                    <div class="col-md-4">
+                        <select name="categoryId"
+                                class="form-select"
+                                asp-items="Model.CategoryList">
+                            <option value="">📚 All Categories</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter Button -->
+                    <div class="col-md-4 d-grid">
+                        <button class="btn btn-primary">
+                            <i class="fa-solid fa-filter"></i> Apply Filter
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Books Grid -->
+    <div class="row g-4">
+        @foreach (var book in Model.Books)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm book-card">
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+
+                        <!-- Book Title -->
+                        <h5 class="card-title fw-bold">@book.Title</h5>
+
+                        <!-- Author -->
+                        <p class="text-muted mb-1">
+                            <i class="fa-solid fa-user"></i> @book.Author
+                        </p>
+
+                        <!-- Category -->
+                        <p class="mb-1">
+                            <span class="badge bg-secondary">
+                                <i class="fa-solid fa-layer-group"></i>
+                                @book.Category?.Name
+                            </span>
+                        </p>
+
+                        <!-- Available Copies -->
+                        <p class="text-muted small mb-1">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            Available: @book.AvailableCopies
+                        </p>
+
+                        <!-- Price -->
+                        <p class="text-muted small">
+                            <i class="fa-solid fa-money-bill"></i>
+                            @book.RentalPrice JD
+                        </p>
+
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+
+                        <!-- Details Button -->
+                        <a asp-controller="Home"
+                           asp-action="BookDetails"
+                           asp-route-id="@book.BookId"
+                           class="btn btn-outline-primary btn-sm">
+                            <i class="fa-solid fa-circle-info"></i> Details
+                        </a>
+
+                        <!-- Borrow Button -->
+                        @if (User.Identity.IsAuthenticated && book.AvailableCopies > 0)
+                        {
+                            <a asp-controller="Home"
+                               asp-action="Borrow"
+                               asp-route-id="@book.BookId"
+                               class="btn btn-success btn-sm">
+                                <i class="fa-solid fa-book-reader"></i> Borrow
+                            </a>
+                        }
+                        else if (book.AvailableCopies <= 0)
+                        {
+                            <span class="badge bg-secondary align-self-center">Not available</span>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
+
+<!-- Hover animation -->
+<style>
+    .book-card {
+        transition: 0.3s;
+    }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+</style>

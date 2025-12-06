@@ -1,0 +1,80 @@
+﻿@model List<OpenShelf.ViewModels.User.MyBorrowingsVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">
+    <i class="fa-solid fa-book-reader"></i>
+    My Borrowings
+</h2>
+
+<!-- Borrowings Table -->
+<table class="table table-striped table-bordered shadow-sm">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Book</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Action</th> <!-- Return button column -->
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <!-- Book Title -->
+                <td>@item.BookTitle</td>
+
+                <!-- Borrow Date -->
+                <td>@item.BorrowDate.ToShortDateString()</td>
+
+                <!-- Due Date -->
+                <td>@item.DueDate.ToShortDateString()</td>
+
+                <!-- Return Date -->
+                <td>
+                    @(item.ReturnDate.HasValue
+                                    ? item.ReturnDate.Value.ToShortDateString()
+                                    : "—")
+            </td>
+
+                <!-- Status Badge -->
+                <td>
+                @if (item.ReturnDate.HasValue)
+                    {
+                        <span class="badge bg-success">Returned</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Borrowed</span>
+                    }
+                </td>
+
+                <!-- Action (Return Book Button) -->
+                <td>
+                    @if (item.IsReturned)
+                    {
+                        <span class="badge bg-success">Returned</span>
+                    }
+                    else
+                    {
+                        <a asp-controller="Home"
+                           asp-action="ReturnConfirm"
+                           asp-route-id="@item.BorrowingRecordId"
+                           class="btn btn-warning btn-sm">
+                            Return Book
+                        </a>
+                    }
+                </td>
+
+            </tr>
+        }
+    </tbody>
+
+</table>

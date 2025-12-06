@@ -1,0 +1,43 @@
+﻿@model OpenShelf.ViewModels.User.MyBorrowingsVM
+
+@{
+    ViewData["Title"] = "Return Book";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+
+    <!-- ============================= -->
+    <!--        RETURN BOOK CARD        -->
+    <!-- ============================= -->
+    <div class="card shadow p-4">
+
+        <!-- Title -->
+        <h3 class="mb-3">Return Book</h3>
+
+        <!-- Borrowing Details -->
+        <p><strong>Book:</strong> @Model.BookTitle</p>
+        <p><strong>Borrowed On:</strong> @Model.BorrowDate.ToShortDateString()</p>
+        <p><strong>Due Date:</strong> @Model.DueDate.ToShortDateString()</p>
+
+        <!-- ============================= -->
+        <!--      RETURN CONFIRM FORM       -->
+        <!-- ============================= -->
+        <form asp-action="ReturnBook" method="post">
+
+            <!-- Hidden BorrowingRecord Id -->
+            <input type="hidden" name="id" value="@Model.BorrowingRecordId" />
+
+            <!-- Confirm Button -->
+            <button class="btn btn-success">Confirm Return</button>
+
+            <!-- Cancel Button -->
+            <a asp-controller="Home"
+               asp-action="MyBorrowings"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>

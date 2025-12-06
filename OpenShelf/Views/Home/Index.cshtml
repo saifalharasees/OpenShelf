@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Welcome to OpenShelf";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<!-- ========================================= -->
+<!-- HERO SECTION -->
+<!-- ========================================= -->
+<div class="p-5 mb-4 rounded-3 shadow-sm main-hero-box">
+    <div class="container py-5">
+
+        <h1 class="display-4 fw-bold">
+            <i class="fa-solid fa-book-open-reader"></i>
+            Welcome to OpenShelf
+        </h1>
+
+        <p class="col-md-8 fs-5 mt-3">
+            Your digital gateway to explore books, manage borrowing,
+            and enjoy a smooth reading experience.
+        </p>
+
+        <!-- Browse Books Button -->
+        <a asp-controller="Home"
+           asp-action="Books"
+           class="btn btn-primary btn-lg mt-3">
+            <i class="fa-solid fa-book"></i> Browse Books
+        </a>
+
+    </div>
+</div>
+
+<!-- ========================================= -->
+<!-- FEATURES SECTION -->
+<!-- ========================================= -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Why Choose OpenShelf?</h2>
+
+    <div class="row g-4">
+
+        <!-- Feature: Categories -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center shadow-sm p-4">
+                <i class="fa-solid fa-layer-group fa-3x text-primary mb-3"></i>
+                <h5 class="fw-bold">Organized Categories</h5>
+                <p class="text-muted">
+                    Browse books easily using well-structured categories.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature: Fast Browsing -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center shadow-sm p-4">
+                <i class="fa-solid fa-bolt fa-3x text-warning mb-3"></i>
+                <h5 class="fw-bold">Fast Browsing</h5>
+                <p class="text-muted">
+                    Find your favorite books instantly using powerful search tools.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature: Secure System -->
+        <div class="col-md-4">
+            <div class="card h-100 text-center shadow-sm p-4">
+                <i class="fa-solid fa-user-shield fa-3x text-success mb-3"></i>
+                <h5 class="fw-bold">Secure System</h5>
+                <p class="text-muted">
+                    Your account, borrowings, and data are fully protected.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================= -->
+<!-- CALL TO ACTION -->
+<!-- ========================================= -->
+<div class="container my-5 text-center">
+
+    <h3 class="fw-bold">Ready to start exploring?</h3>
+    <p class="text-muted">Browse our growing collection of books now.</p>
+
+    <!-- CTA Button -->
+    <a asp-controller="Home"
+       asp-action="Books"
+       class="btn btn-outline-primary btn-lg">
+        <i class="fa-solid fa-arrow-right"></i>
+        Start Reading
+    </a>
+
+</div>
+
+<!-- ========================================= -->
+<!-- CARD HOVER EFFECT -->
+<!-- ========================================= -->
+<style>
+    .card {
+        transition: 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+</style>

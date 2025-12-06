@@ -1,0 +1,52 @@
+﻿@model OpenShelf.Models.BorrowingRecord
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Return Book</h2>
+
+<!-- Book + User Information Card -->
+<div class="card shadow-sm p-4 bg-white mb-4">
+    <h4 class="fw-bold mb-3">@Model.Book?.Title</h4>
+
+    <p><strong>User:</strong> @(Model.User?.UserName ?? "Unknown User")</p>
+    <p><strong>Borrow Date:</strong> @Model.BorrowDate.ToString("dd/MM/yyyy")</p>
+    <p><strong>Due Date:</strong> @Model.DueDate.ToString("dd/MM/yyyy")</p>
+
+    <!-- Late / On Time Message -->
+    @if (Model.DueDate < DateTime.Now)
+    {
+        <div class="alert alert-danger mt-3">
+            <strong>Late return!</strong> A penalty will be applied automatically.
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-3">
+            This book is returned within the allowed period.
+        </div>
+    }
+</div>
+
+<!-- Return Confirmation Form -->
+<form asp-area="Admin"
+      asp-controller="BorrowingRecords"
+      asp-action="ReturnConfirmed"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <!-- Hidden Record ID -->
+    <input type="hidden" name="id" value="@Model.BorrowingRecordId" />
+
+    <!-- Buttons -->
+    <button type="submit" class="btn btn-primary px-4">Confirm Return</button>
+
+    <a asp-area="Admin"
+       asp-controller="BorrowingRecords"
+       asp-action="Index"
+       class="btn btn-secondary px-4">
+        Back
+    </a>
+</form>

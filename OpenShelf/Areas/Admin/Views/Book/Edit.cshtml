@@ -1,0 +1,77 @@
+﻿@model OpenShelf.Models.Book
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Edit Book</h2>
+
+<!-- Display validation summary -->
+@Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+<!-- Edit Book Form -->
+<form asp-area="Admin" asp-controller="Book" asp-action="Edit" method="post" class="shadow p-4 rounded bg-white">
+    @Html.AntiForgeryToken()
+
+    <!-- Hidden ID -->
+    <input type="hidden" asp-for="BookId" />
+
+    <!-- Title -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Title <span class="text-danger">*</span></label>
+        <input asp-for="Title" class="form-control" placeholder="Enter book title..." />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <!-- Author -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Author <span class="text-danger">*</span></label>
+        <input asp-for="Author" class="form-control" placeholder="Enter author's name..." />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Book description..."></textarea>
+    </div>
+
+    <!-- Category Dropdown -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Category</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select"></select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <!-- Total Copies -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Total Copies</label>
+        <input asp-for="TotalCopies" class="form-control" placeholder="e.g., 10" />
+        <span asp-validation-for="TotalCopies" class="text-danger"></span>
+    </div>
+
+    <!-- Available Copies -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Available Copies</label>
+        <input asp-for="AvailableCopies" class="form-control" placeholder="e.g., 5" />
+        <span asp-validation-for="AvailableCopies" class="text-danger"></span>
+    </div>
+
+    <!-- Rental Price -->
+    <div class="mb-3">
+        <label class="form-label fw-bold">Rental Price</label>
+        <input asp-for="RentalPrice" class="form-control" placeholder="e.g., 2.50" />
+        <span asp-validation-for="RentalPrice" class="text-danger"></span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-4">
+        <button class="btn btn-primary px-4" type="submit">Update</button>
+        <a class="btn btn-secondary px-4" asp-area="Admin" asp-controller="Book" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <!-- Client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+}

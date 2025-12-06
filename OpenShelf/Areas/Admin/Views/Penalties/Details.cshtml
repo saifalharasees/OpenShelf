@@ -1,0 +1,51 @@
+﻿@model OpenShelf.Models.Penalty
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Penalty Details";
+}
+
+<h2 class="mb-4">Penalty Details</h2>
+
+<!-- Penalty Information Card -->
+<div class="card shadow-sm p-4 bg-white">
+
+    <!-- User -->
+    <div class="mb-3">
+        <strong>User:</strong>
+        <span class="badge bg-primary">
+            @(Model.User?.UserName ?? "Unknown User")
+        </span>
+    </div>
+
+    <!-- Book -->
+    <div class="mb-3">
+        <strong>Book:</strong>
+        <span class="badge bg-secondary">
+            @(Model.BorrowingRecord?.Book?.Title ?? "Unknown Book")
+        </span>
+    </div>
+
+    <!-- Penalty Amount -->
+    <div class="mb-3">
+        <strong>Amount:</strong>
+        <span class="text-danger fw-bold">
+            @Model.Amount.ToString("0.00") JD
+        </span>
+    </div>
+
+    <!-- Penalty Created Date -->
+    <div class="mb-3">
+        <strong>Date:</strong>
+        @Model.CreatedAt.ToString("dd/MM/yyyy")
+    </div>
+
+</div>
+
+<!-- Back Button -->
+<a asp-area="Admin"
+   asp-controller="Penalties"
+   asp-action="Index"
+   class="btn btn-secondary mt-3 px-4">
+    Back
+</a>

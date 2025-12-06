@@ -1,0 +1,65 @@
+﻿@model IEnumerable<OpenShelf.Models.ActivityLog>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Activity Logs</h2>
+
+<!-- If no logs are available -->
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        No activity logs available.
+    </div>
+}
+else
+{
+    <!-- Logs Table -->
+    <table class="table table-striped table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Book</th>
+                <th>Action</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <!-- Username -->
+                    <td>@(log.User?.UserName ?? "Unknown User")</td>
+
+                    <!-- Book Title -->
+                    <td>@(log.Book?.Title ?? "Unknown Book")</td>
+
+                    <!-- Action Type Display -->
+                    <td>
+                        @if (log.Action.Contains("Borrow"))
+                        {
+                            <span class="badge bg-primary">Borrow</span>
+                        }
+                        else if (log.Action.Contains("Return"))
+                        {
+                            <span class="badge bg-success">Return</span>
+                        }
+                        else if (log.Action.Contains("Penalty"))
+                        {
+                            <span class="badge bg-danger">Penalty</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@log.Action</span>
+                        }
+                    </td>
+
+                    <!-- Timestamp -->
+                    <td>@log.Date.ToString("dd MMM yyyy - hh:mm tt")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

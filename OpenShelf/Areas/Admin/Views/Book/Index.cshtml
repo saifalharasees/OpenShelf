@@ -1,0 +1,100 @@
+﻿@model IEnumerable<OpenShelf.Models.Book>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Books List</h2>
+
+<!-- Add New Book Button -->
+<a class="btn btn-primary mb-3"
+   asp-area="Admin"
+   asp-controller="Book"
+   asp-action="Create">
+    + Add New Book
+</a>
+
+<!-- If no books exist -->
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        No books available.
+    </div>
+}
+else
+{
+    <!-- Books Table -->
+    <table class="table table-striped table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Available</th>
+                <th>Rental Price</th>
+                <th style="width:170px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <!-- Title -->
+                    <td>@book.Title</td>
+
+                    <!-- Author -->
+                    <td>@book.Author</td>
+
+                    <!-- Category -->
+                    <td>
+                        @if (book.Category != null)
+                        {
+                            <span class="badge bg-secondary">@book.Category.Name</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">No Category</span>
+                        }
+                    </td>
+
+                    <!-- Available Copies -->
+                    <td>
+                        @if (book.AvailableCopies > 0)
+                        {
+                            <span class="badge bg-success">@book.AvailableCopies</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">0</span>
+                        }
+                    </td>
+
+                    <!-- Rental Price -->
+                    <td>$@book.RentalPrice.ToString("0.00")</td>
+
+                    <!-- Action Buttons -->
+                    <td>
+                        <!-- Edit -->
+                        <a class="btn btn-sm btn-warning"
+                           asp-area="Admin"
+                           asp-controller="Book"
+                           asp-action="Edit"
+                           asp-route-id="@book.BookId">
+                            Edit
+                        </a>
+
+                        <!-- Delete -->
+                        <a class="btn btn-sm btn-danger"
+                           asp-area="Admin"
+                           asp-controller="Book"
+                           asp-action="Delete"
+                           asp-route-id="@book.BookId">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

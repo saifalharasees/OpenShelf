@@ -1,0 +1,81 @@
+﻿@model OpenShelf.Models.Book
+
+@{
+    ViewData["Title"] = "Confirm Borrow";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <!-- Borrow Confirmation Card -->
+            <div class="card shadow-lg">
+
+                <!-- Header -->
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fa-solid fa-book-reader"></i>
+                        Confirm Borrow
+                    </h4>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body">
+
+                    <p>Please confirm that you want to borrow the following book:</p>
+
+                    <!-- Book Information -->
+                    <ul class="list-group mb-3">
+
+                        <li class="list-group-item">
+                            <strong>Title:</strong> @Model.Title
+                        </li>
+
+                        <li class="list-group-item">
+                            <strong>Author:</strong> @Model.Author
+                        </li>
+
+                        <li class="list-group-item">
+                            <strong>Category:</strong> @Model.Category?.Name
+                        </li>
+
+                        <li class="list-group-item">
+                            <strong>Available Copies:</strong> @Model.AvailableCopies
+                        </li>
+
+                    </ul>
+
+                    <!-- Confirm Borrow Form -->
+                    <form asp-controller="Home"
+                          asp-action="ConfirmBorrow"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.BookId" />
+
+                        <!-- Submit -->
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-check"></i>
+                            Yes, Borrow
+                        </button>
+
+                        <!-- Cancel -->
+                        <a asp-controller="Home"
+                           asp-action="BookDetails"
+                           asp-route-id="@Model.BookId"
+                           class="btn btn-secondary ms-2">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div> <!-- /card-body -->
+
+            </div> <!-- /card -->
+
+        </div>
+    </div>
+
+</div>

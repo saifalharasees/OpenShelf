@@ -1,0 +1,125 @@
+﻿@model List<OpenShelf.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Manage Reservations";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2>
+        <i class="fa-solid fa-list"></i> Manage Reservations
+    </h2>
+
+    <!-- Success Message -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <!-- Reservations Table -->
+    <table class="table table-bordered table-striped shadow-sm mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Book</th>
+                <th>User</th>
+                <th>Status</th>
+                <th>Queue</th>
+                <th>Date</th>
+                <th style="width: 220px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+
+                    <!-- Book -->
+                    <td>@r.Book?.Title</td>
+
+                    <!-- User -->
+                    <td>@r.User?.UserName</td>
+
+                    <!-- Status -->
+                    <td>
+                        @if (r.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                        else if (r.Status == "Ready")
+                        {
+                            <span class="badge bg-success">Ready</span>
+                        }
+                        else if (r.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger">Cancelled</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@r.Status</span>
+                        }
+                    </td>
+
+                    <!-- Queue Position -->
+                    <td>#@r.QueuePosition</td>
+
+                    <!-- Reservation Date -->
+                    <td>@r.ReservationDate.ToString("dd/MM/yyyy")</td>
+
+                    <!-- Actions Column -->
+                    <td>
+
+                        <!-- Move Up -->
+                        <a asp-action="MoveUp"
+                           asp-route-id="@r.ReservationId"
+                           class="btn btn-sm btn-secondary">
+                            ↑
+                        </a>
+
+                        <!-- Move Down -->
+                        <a asp-action="MoveDown"
+                           asp-route-id="@r.ReservationId"
+                           class="btn btn-sm btn-secondary">
+                            ↓
+                        </a>
+
+                        <!-- Mark as Ready -->
+                        @if (r.Status == "Pending")
+                        {
+                            <a asp-action="MakeReady"
+                               asp-route-id="@r.ReservationId"
+                               class="btn btn-sm btn-success">
+                                Ready
+                            </a>
+                        }
+
+                        <!-- Cancel -->
+                        <a asp-action="Cancel"
+                           asp-route-id="@r.ReservationId"
+                           class="btn btn-sm btn-warning">
+                            Cancel
+                        </a>
+
+                        <!-- Delete -->
+                        <a asp-action="Delete"
+                           asp-route-id="@r.ReservationId"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this reservation?');">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>

@@ -1,0 +1,47 @@
+﻿@model OpenShelf.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Create Category</h2>
+
+<!-- Display validation summary -->
+@Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+<div class="card shadow-sm p-4 bg-white">
+
+    <!-- Category Creation Form -->
+    <form asp-area="Admin" asp-controller="Category" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Category Name -->
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label fw-bold">
+                Category Name <span class="text-danger">*</span>
+            </label>
+
+            <input asp-for="Name"
+                   class="form-control"
+                   placeholder="Enter category name..." />
+
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <!-- Action Buttons -->
+        <button type="submit" class="btn btn-success px-4">Create</button>
+
+        <a asp-area="Admin"
+           asp-controller="Category"
+           asp-action="Index"
+           class="btn btn-secondary px-4">
+            Back
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <!-- Client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+}

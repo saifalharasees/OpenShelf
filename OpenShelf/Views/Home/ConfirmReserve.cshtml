@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Reservation Confirmed";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 text-center">
+
+    <!-- Success Alert -->
+    <div class="alert alert-success shadow">
+
+        <!-- Title -->
+        <h3>
+            <i class="fa-solid fa-circle-check"></i>
+            Reservation Successful
+        </h3>
+
+        <!-- Success Message -->
+        <p>@TempData["Success"]</p>
+
+        <!-- View Reservations Button -->
+        <a asp-controller="Home"
+           asp-action="MyReservations"
+           class="btn btn-primary mt-3">
+            <i class="fa-solid fa-list"></i>
+            View My Reservations
+        </a>
+
+        <!-- Back to Books Button -->
+        <a asp-controller="Home"
+           asp-action="Books"
+           class="btn btn-secondary mt-3 ms-2">
+            Back to Books
+        </a>
+    </div>
+
+</div>

@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OpenShelf</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+
+        /* =============== LIGHT MODE =============== */
+        body.light-mode {
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+
+        /* =============== DARK MODE =============== */
+        body.dark-mode {
+            background-color: #121212 !important;
+            color: #eaeaea !important;
+        }
+
+            body.dark-mode .navbar {
+                background-color: #1f1f1f !important;
+            }
+
+            body.dark-mode .card {
+                background-color: #1e1e1e !important;
+                color: #ffffff !important;
+            }
+
+            body.dark-mode .dropdown-menu {
+                background-color: #1f1f1f !important;
+                color: #fff !important;
+            }
+
+            body.dark-mode .dropdown-item:hover {
+                background-color: #333 !important;
+            }
+
+        /* ===== DARK MODE TEXT FIX ===== */
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode p,
+        .dark-mode span {
+            color: #ffffff !important;
+        }
+
+        /* Theme Button */
+        #themeToggle {
+            width: 40px;
+            height: 35px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== NOTIFICATIONS ===== */
+        #notif-bell {
+            cursor: pointer;
+            font-size: 20px;
+            color: white;
+        }
+
+        #notif-count {
+            background: red;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            padding: 3px 6px;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+        }
+
+        .dropdown-notif {
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+
+</head>
+
+<body class="light-mode">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="fa-solid fa-book-open"></i> OpenShelf
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Books">Books</a>
+                    </li>
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Librarian"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">Dashboard</a>
+                        </li>
+                    }
+
+                    
+                </ul>
+
+
+                <ul class="navbar-nav">
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <!-- NOTIFICATION -->
+                        <li class="nav-item dropdown me-3">
+                            <a class="nav-link" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-bell fa-lg"></i>
+                                <span id="notif-count" class="badge bg-danger"></span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end p-2 dropdown-notif" id="notif-list">
+                                <li class="text-center text-muted">No notifications</li>
+                            </ul>
+                        </li>
+
+                        <!-- ACCOUNT -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="profileMenu" role="button"
+                               data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-user"></i> Account
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="Profile">
+                                        <i class="fa-solid fa-id-card"></i> My Profile
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="MyBorrowings">
+                                        <i class="fa-solid fa-book-reader"></i> My Borrowings
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="MyReservations">
+                                        <i class="fa-solid fa-hourglass-half"></i> My Reservations
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Home" asp-action="MyPenalties">
+                                        <i class="fa-solid fa-money-bill-transfer"></i> My Penalties
+                                    </a>
+                                </li>
+
+                                <li><hr class="dropdown-divider" /></li>
+
+                                <li>
+                                    <form asp-area="Account" asp-controller="Account" asp-action="Logout" method="post">
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- THEME BUTTON -->
+                        <li class="nav-item">
+                            <button id="themeToggle" class="btn btn-warning btn-sm ms-3">
+                                <i class="fa-solid fa-sun"></i>
+                            </button>
+                        </li>
+
+                        <li class="nav-item d-flex align-items-center text-light ms-3">
+                            <i class="fa-solid fa-user me-1"></i> @User.Identity.Name
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm me-2">
+                                <i class="fa-solid fa-moon"></i>
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-area="Account" asp-controller="Account" asp-action="Login"
+                               class="btn btn-outline-light btn-sm me-2">Login</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-area="Account" asp-controller="Account" asp-action="Register"
+                               class="btn btn-primary btn-sm">Sign Up</a>
+                        </li>
+                    }
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- NOTIFICATIONS AJAX -->
+    <script>
+        async function loadNotifications() {
+            const res = await fetch("/Home/GetNotifications");
+            const data = await res.json();
+
+            const list = document.getElementById("notif-list");
+            const count = document.getElementById("notif-count");
+
+            list.innerHTML = "";
+
+            if (data.items.length === 0) {
+                list.innerHTML = `<li class="dropdown-item text-center text-muted">No notifications</li>`;
+                count.style.display = "none";
+                return;
+            }
+
+            data.items.forEach(n => {
+                list.innerHTML += `
+                    <li class="dropdown-item">
+                        <strong>${n.title}</strong><br>
+                        <small>${n.message}</small><br>
+                        <small class="text-muted">${n.date}</small>
+                    </li>`;
+            });
+
+            count.innerText = data.count;
+            count.style.display = "inline-block";
+        }
+
+        document.addEventListener("DOMContentLoaded", loadNotifications);
+    </script>
+
+
+    <!-- THEME TOGGLE -->
+    <script>
+        const body = document.body;
+        const btn = document.getElementById("themeToggle");
+        const icon = btn.querySelector("i");
+
+        // load saved mode
+        let mode = localStorage.getItem("theme") || "light";
+        body.classList.add(mode + "-mode");
+
+        function updateIcon() {
+            if (mode === "dark") {
+                icon.classList.remove("fa-sun");
+                icon.classList.add("fa-moon");
+                btn.classList.remove("btn-warning");
+                btn.classList.add("btn-light");
+            } else {
+                icon.classList.remove("fa-moon");
+                icon.classList.add("fa-sun");
+                btn.classList.remove("btn-light");
+                btn.classList.add("btn-warning");
+            }
+        }
+
+        updateIcon();
+
+        btn.addEventListener("click", () => {
+            body.classList.remove(mode + "-mode");
+            mode = (mode === "light" ? "dark" : "light");
+            body.classList.add(mode + "-mode");
+            localStorage.setItem("theme", mode);
+            updateIcon();
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

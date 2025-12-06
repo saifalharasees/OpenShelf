@@ -1,0 +1,94 @@
+﻿@model IEnumerable<OpenShelf.Models.Penalty>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Penalties";
+}
+
+<h2 class="mb-4">Penalties</h2>
+
+<!-- Empty State -->
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        No penalties found.
+    </div>
+}
+else
+{
+    <!-- Penalties Table -->
+    <table class="table table-striped table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Book</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th style="width: 160px;">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+
+                    <!-- User -->
+                    <td>
+                        <span class="badge bg-primary">
+                            @(p.User?.UserName ?? "Unknown")
+                        </span>
+                    </td>
+
+                    <!-- Book -->
+                    <td>
+                        <span class="badge bg-secondary">
+                            @(p.BorrowingRecord?.Book?.Title ?? "Unknown")
+                        </span>
+                    </td>
+
+                    <!-- Amount -->
+                    <td>
+                        <span class="text-danger fw-bold">
+                            @p.Amount.ToString("0.00") JD
+                        </span>
+                    </td>
+
+                    <!-- Created Date -->
+                    <td>@p.CreatedAt.ToString("dd/MM/yyyy")</td>
+
+                    <!-- Actions -->
+                    <td>
+
+                        <!-- Details Button -->
+                        <a asp-area="Admin"
+                           asp-controller="Penalties"
+                           asp-action="Details"
+                           asp-route-id="@p.PenaltyId"
+                           class="btn btn-info btn-sm px-3">
+                            Details
+                        </a>
+
+                        <!-- Delete Button (Inside Inline Form) -->
+                        <form asp-area="Admin"
+                              asp-controller="Penalties"
+                              asp-action="Delete"
+                              method="post"
+                              class="d-inline">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="id" value="@p.PenaltyId" />
+
+                            <button class="btn btn-danger btn-sm px-3"
+                                    onclick="return confirm('Are you sure you want to delete this penalty?');">
+                                Delete
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

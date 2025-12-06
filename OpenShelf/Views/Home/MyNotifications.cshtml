@@ -1,0 +1,38 @@
+﻿@model List<OpenShelf.Models.Notification>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">
+    <i class="fa-solid fa-bell"></i> Notifications
+</h2>
+
+<!-- Notifications Table -->
+<table class="table table-bordered table-striped shadow-sm">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Message</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <!-- Notification Title -->
+                <td>@n.Title</td>
+
+                <!-- Notification Message -->
+                <td>@n.Message</td>
+
+                <!-- Notification Date -->
+                <td>@n.Date.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+
+</table>

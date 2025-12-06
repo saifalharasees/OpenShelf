@@ -1,0 +1,62 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Borrow a Book</h2>
+
+<!-- Error Message -->
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card shadow-sm p-4 bg-white">
+
+    <!-- Borrow Form -->
+    <form asp-area="Admin" asp-controller="BorrowingRecords" asp-action="Borrow" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- User Selection -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Select User <span class="text-danger">*</span></label>
+            <select name="userId" class="form-select">
+                <option value="">-- Select User --</option>
+
+                @foreach (var user in ViewBag.Users)
+                {
+                    <option value="@user.Id">@user.UserName</option>
+                }
+            </select>
+        </div>
+
+        <!-- Book Selection -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Select Book <span class="text-danger">*</span></label>
+            <select name="bookId" class="form-select">
+                <option value="">-- Select Book --</option>
+
+                @foreach (var book in ViewBag.Books)
+                {
+                    <option value="@book.BookId">
+                        @book.Title — Available:
+                        @(book.AvailableCopies > 0 ? $"{book.AvailableCopies}" : "0")
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary px-4">Borrow</button>
+
+            <a asp-area="Admin"
+               asp-controller="BorrowingRecords"
+               asp-action="Index"
+               class="btn btn-secondary px-4">
+                Back
+            </a>
+        </div>
+
+    </form>
+
+</div>

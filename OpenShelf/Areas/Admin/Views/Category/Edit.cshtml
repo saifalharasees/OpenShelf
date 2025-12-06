@@ -1,0 +1,47 @@
+﻿@model OpenShelf.Models.Category
+
+@{
+    ViewData["Title"] = "Edit Category";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Edit Category</h2>
+
+<!-- Display validation errors -->
+@Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+<div class="card shadow-sm p-4 bg-white">
+
+    <!-- Edit Category Form -->
+    <form asp-area="Admin" asp-controller="Category" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Hidden Category ID -->
+        <input type="hidden" asp-for="CategoryId" />
+
+        <!-- Category Name -->
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label fw-bold">Category Name</label>
+            <input asp-for="Name"
+                   class="form-control"
+                   placeholder="Enter category name..." />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <!-- Action Buttons -->
+        <button type="submit" class="btn btn-primary px-4">Update</button>
+
+        <a asp-area="Admin"
+           asp-controller="Category"
+           asp-action="Index"
+           class="btn btn-secondary px-4">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+@section Scripts {
+    <!-- Client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,153 @@
+﻿@model OpenShelf.ViewModels.BookDetailsVM
+
+@{
+    ViewData["Title"] = "Book Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<div class="container mt-5">
+
+    <!-- Display TempData messages -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Book Card -->
+            <div class="card shadow-lg border-0">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">
+                        <i class="fa-solid fa-book"></i>
+                        @Model.Book.Title
+                    </h3>
+
+                    <span class="badge bg-light text-dark">
+                        <i class="fa-solid fa-layer-group"></i>
+                        @Model.Book.Category?.Name
+                    </span>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Author -->
+                    <p class="fs-5 mb-2">
+                        <i class="fa-solid fa-user"></i>
+                        <strong>Author:</strong> @Model.Book.Author
+                    </p>
+
+                    <!-- Description -->
+                    <p class="fs-5 mb-2">
+                        <i class="fa-solid fa-align-left"></i>
+                        <strong>Description:</strong>
+                    </p>
+
+                    <div class="p-3 bg-light rounded border mb-3">
+                        @(string.IsNullOrWhiteSpace(Model.Book.Description)
+                                                ? "No description available."
+                                                : Model.Book.Description)
+                    </div>
+
+                    <hr />
+
+                    <!-- Copies Information -->
+                    <div class="row text-center mb-3">
+
+                        <div class="col-md-4 mb-2">
+                            <p class="text-muted mb-1"><i class="fa-solid fa-box"></i> Total Copies</p>
+                            <h4>@Model.Book.TotalCopies</h4>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <p class="text-muted mb-1"><i class="fa-solid fa-check"></i> Available</p>
+                            <h4>@Model.Book.AvailableCopies</h4>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <p class="text-muted mb-1"><i class="fa-solid fa-money-bill"></i> Rental Price</p>
+                            <h4>@Model.Book.RentalPrice JD</h4>
+                        </div>
+
+                    </div>
+
+                    <!-- Actions (Borrow / Reserve) -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        if (Model.Book.AvailableCopies > 0)
+                        {
+                            <!-- Borrow Button -->
+                            <a asp-controller="Home"
+                               asp-action="Borrow"
+                               asp-route-id="@Model.Book.BookId"
+                               class="btn btn-success">
+                                <i class="fa-solid fa-book-reader"></i>
+                                Borrow this book
+                            </a>
+                        }
+                        else
+                        {
+                            <!-- Reservation section when the book is unavailable -->
+                            <div class="alert alert-warning">
+                                <i class="fa-solid fa-clock"></i>
+                                This book is currently unavailable.
+                            </div>
+
+                            <a asp-controller="Home"
+                               asp-action="Reserve"
+                               asp-route-id="@Model.Book.BookId"
+                               class="btn btn-primary">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                                Reserve this book
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <!-- User not logged in -->
+                        <div class="alert alert-info mt-3">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Please
+                            <a asp-area="Account" asp-controller="Account" asp-action="Login">login</a>
+                            to borrow or reserve this book.
+                        </div>
+                    }
+
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer bg-white text-end">
+                    <a asp-controller="Home"
+                       asp-action="Books"
+                       class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Books
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    /* Small hover animation for the card */
+    .card {
+        transition: 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+</style>
