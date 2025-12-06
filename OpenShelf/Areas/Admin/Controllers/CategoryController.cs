@@ -123,22 +123,19 @@ namespace OpenShelf.Areas.Admin.Controllers
         // DELETE CATEGORY (POST)
         // Deletes a category after validation
         // ==========================================
-        [HttpPost, ActionName("DeleteConfirmed")]
+        [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
             var category = _context.Categories.Find(id);
-
             if (category == null)
                 return NotFound();
 
-            // Prevent deleting a category linked to books
             var hasBooks = _context.Books.Any(b => b.CategoryId == id);
-
             if (hasBooks)
             {
                 ModelState.AddModelError("", "Cannot delete category because books are linked to it.");
-                return View("Delete", category);
+                return View(category);
             }
 
             _context.Categories.Remove(category);

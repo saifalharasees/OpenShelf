@@ -129,18 +129,19 @@ namespace OpenShelf.Areas.Admin.Controllers
         // DELETE BOOK (POST)
         // Deletes the book after confirmation
         // ==========================================
-        [HttpPost, ActionName("DeleteConfirmed")]
+        [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult DeleteConfirmed(int id)
+        public IActionResult Delete(Book book)
         {
-            var book = _context.Books.Find(id);
-            if (book == null)
+            var entity = _context.Books.Find(book.BookId);
+            if (entity == null)
                 return NotFound();
 
-            _context.Books.Remove(book);
+            _context.Books.Remove(entity);
             _context.SaveChanges();
 
             return RedirectToAction(nameof(Index));
         }
+
     }
 }

@@ -14,6 +14,7 @@ namespace OpenShelf.Controllers
 {
     public class HomeController : Controller
     {
+        //Read Only
         private readonly AppDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
@@ -389,7 +390,34 @@ namespace OpenShelf.Controllers
         // =====================================================================================
 
         [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> Return(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            var record = await _context.BorrowingRecords
+                .Include(r => r.Book)
+                .FirstOrDefaultAsync(r =>
+                    r.BorrowingRecordId == id &&
+                    r.UserId == user.Id &&
+                    !r.IsReturned);
+
+            if (record == null)
+                return NotFound();
+
+            return View(new MyBorrowingsVM
+            {
+                BorrowingRecordId = record.BorrowingRecordId,
+                BookTitle = record.Book.Title,
+                BorrowDate = record.BorrowDate,
+                DueDate = record.DueDate
+            });
+        }
+
+
+        [Authorize]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ReturnBook(int id)
         {
             var user = await _userManager.GetUserAsync(User);
@@ -399,17 +427,16 @@ namespace OpenShelf.Controllers
                 .FirstOrDefaultAsync(r =>
                     r.BorrowingRecordId == id && r.UserId == user.Id);
 
-            if (record == null) return NotFound();
+            if (record == null)
+                return NotFound();
 
             if (record.IsReturned)
                 return RedirectToAction("MyBorrowings");
 
-            // Mark as returned
             record.IsReturned = true;
             record.ReturnDate = DateTime.Now;
             record.Book.AvailableCopies++;
 
-            // Late penalty
             if (record.ReturnDate > record.DueDate)
             {
                 int diff = (record.ReturnDate.Value - record.DueDate).Days;
@@ -427,20 +454,18 @@ namespace OpenShelf.Controllers
             }
 
             await _context.SaveChangesAsync();
-
             // Check next reservation
             await CheckReservationQueue(record.BookId);
 
             return RedirectToAction("MyBorrowings");
         }
 
+            // =====================================================================================
+            //                             NOTIFICATIONS API (JSON)
+            // =====================================================================================
 
-        // =====================================================================================
-        //                             NOTIFICATIONS API (JSON)
-        // =====================================================================================
-
-        [Authorize]
-        public async Task<IActionResult> GetNotifications()
+            [Authorize]
+           public async Task<IActionResult> GetNotifications()
         {
             var user = await _userManager.GetUserAsync(User);
 

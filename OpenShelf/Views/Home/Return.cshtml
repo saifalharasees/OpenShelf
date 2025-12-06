@@ -23,13 +23,19 @@
         <!-- ============================= -->
         <!--      RETURN CONFIRM FORM       -->
         <!-- ============================= -->
-        <form asp-action="ReturnBook" method="post">
+        <form asp-controller="Home"
+              asp-action="ReturnBook"
+              method="post">
+
+            @Html.AntiForgeryToken()
 
             <!-- Hidden BorrowingRecord Id -->
             <input type="hidden" name="id" value="@Model.BorrowingRecordId" />
 
             <!-- Confirm Button -->
-            <button class="btn btn-success">Confirm Return</button>
+            <button type="submit" class="btn btn-success">
+                Confirm Return
+            </button>
 
             <!-- Cancel Button -->
             <a asp-controller="Home"

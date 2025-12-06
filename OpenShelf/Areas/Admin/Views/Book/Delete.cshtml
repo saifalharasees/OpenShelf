@@ -30,7 +30,7 @@
 </div>
 
 <!-- Delete Action Form -->
-<form asp-area="Admin" asp-controller="Book" asp-action="DeleteConfirmed" method="post">
+<form asp-area="Admin" asp-controller="Book" asp-action="Delete" method="post">
     @Html.AntiForgeryToken()
 
     <!-- Hidden Book ID -->
@@ -38,7 +38,8 @@
 
     <!-- Delete Button -->
     <button class="btn btn-danger px-4" type="submit">
-        <i class="bi bi-trash"></i> Delete
+        <i class="bi bi-trash " asp-area="Admin" asp-controller="Book" asp-action="Index">Delete</i>
+         
     </button>
 
     <!-- Cancel Button -->
